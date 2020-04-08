@@ -148,9 +148,23 @@ Entry point:
 > In this example, if the program defines `_etext` (with a leading underscore), the linker will give a multiple definition error.  If, on the other hand, the program defines `etext` (with no  leading  underscore),  the  linker  will  silently  use  the  definition  in  the  program.   If  the program references `etext` but does not define it, the linker will use the definition in the linker script.  
 > [Source](https://doc.ecoscentric.com/gnutools/doc/ld.pdf)
 
-###  Output Section Type 
-> NOLOAD -The section should be marked as not loadable, so that it will not be loaded intomemory when the program is run.  
-> Types that mean the same, and are supported for backwards compatibility. DSECT COPY INFO OVERLAY  
+###  Output Sections 
+Output section structure:
+> ```
+> section[address] [(type)] :
+>     [AT(lma)]
+>     [ALIGN(section_align)]
+>     [SUBALIGN(subsection_align)]
+>     [constraint]
+>     {
+>     output-section-command
+>     output-section-command...
+>     } [>region] [AT>lma_region] [:phdr:phdr...] [=fillexp]
+> ```
+> 
+> **Types of the sections [(type)]:**
+> NOLOAD -The section will be marked as not loadable, it will not be loaded into memory when the program is run.  
+> Types that mean the same, and are supported for backwards compatibility: DSECT COPY INFO OVERLAY  
 > [Source](https://doc.ecoscentric.com/gnutools/doc/ld.pdf)
 ***
 

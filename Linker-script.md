@@ -133,6 +133,21 @@ Entry point:
 **Checking the default linker script:**
 `arm-none-eabi-ld --verbose`  
 
+### PROVIDE (symbol=expression)
+> ```
+> SECTIONS
+> {
+> .text :
+>     {
+>     *(.text)
+>     _etext = .;
+>     PROVIDE(etext = .);
+>     }
+> }
+> ```
+> In this example, if the program defines `_etext` (with a leading underscore), the linker will give a multiple definition error.  If, on the other hand, the program defines `etext` (with no  leading  underscore),  the  linker  will  silently  use  the  definition  in  the  program.   If  the program references `etext` but does not define it, the linker will use the definition in the linker script.  
+> [Source](https://doc.ecoscentric.com/gnutools/doc/ld.pdf)
+
 ***
 
 [1][RUSSIAN]: http://ziblog.ru/2011/01/06/pervyiy-start-s-stm32-discovery-chast-3.html   
